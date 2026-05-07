@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:    #12002e;
+  --purple: #5b21b6;
+  --violet: #7c3aed;
+  --lilac:  #c4b5fd;
+  --cream:  #faf7ff;
+  --card-bg:#ffffff;
+  --border: #e8e0f8;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ── HEADER ─────────────────────────── */
+.header {
+  background: linear-gradient(160deg, #12002e 0%, #2e1065 55%, #4c1d95 100%);
+  box-shadow: 0 4px 24px rgba(18,0,46,.4);
+}
+.header-inner {
+  max-width: 1180px; margin: 0 auto;
+  padding: 1.2rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem;
+}
+.brand { display:flex; align-items:center; gap:.8rem; }
+.brand-logo { font-size: 2.2rem; filter: drop-shadow(0 2px 6px rgba(0,0,0,.3)); }
+.brand-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.9rem; font-weight: 800; color: #fff;
+  letter-spacing: -.02em; line-height: 1;
+}
+.brand-tag { font-size: .75rem; color: var(--lilac); display: block; margin-top: 1px; }
+
+.btn-add {
+  padding: .6rem 1.35rem;
+  background: linear-gradient(135deg, var(--violet), #a855f7);
+  color: #fff; border: none; border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700; font-size: .92rem; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(124,58,237,.45);
+  transition: filter .18s, transform .12s;
+  white-space: nowrap;
+}
+.btn-add:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+/* ── CONTROLS ───────────────────────── */
+.controls {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}
+.controls-inner {
+  max-width: 1180px; margin: 0 auto;
+  padding: .9rem 2rem;
+  display: flex; flex-direction: column; gap: .65rem;
+}
+
+.searchbar {
+  position: relative; max-width: 440px;
+}
+.search-ico {
+  position: absolute; left: .8rem; top: 50%;
+  transform: translateY(-50%); font-size: .95rem; pointer-events: none;
+}
+.searchbar input {
+  width: 100%;
+  padding: .6rem 2.2rem .6rem 2.4rem;
+  border: 1.5px solid var(--border); border-radius: 10px;
+  font-family: 'DM Sans', sans-serif; font-size: .93rem;
+  background: var(--cream); color: var(--ink);
+  transition: border-color .18s, box-shadow .18s;
+}
+.searchbar input:focus {
+  outline: none; border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(124,58,237,.1);
+  background: #fff;
+}
+.clear-btn {
+  position: absolute; right: .7rem; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none; cursor: pointer;
+  color: #aaa; font-size: .85rem;
+}
+.clear-btn:hover { color: var(--purple); }
+
+.genre-row { display: flex; flex-wrap: wrap; gap: .35rem; }
+.gtag {
+  padding: .27rem .8rem; border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: #faf8ff; color: #777;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .78rem; font-weight: 600; cursor: pointer;
+  transition: all .15s; white-space: nowrap;
+}
+.gtag:hover  { border-color: var(--lilac); color: var(--purple); }
+.gtag.active {
+  background: var(--violet); border-color: var(--violet); color: #fff;
+}
+
+/* ── MAIN ───────────────────────────── */
+.main {
+  max-width: 1180px; margin: 0 auto;
+  padding: 1.4rem 2rem 3rem;
+}
+.results-label {
+  font-size: .82rem; color: #999; margin-bottom: .9rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: 1.15rem;
+}
+
+/* ── EMPTY ──────────────────────────── */
+.empty {
+  text-align: center; padding: 4rem 2rem;
+}
+.empty span { font-size: 3.5rem; display: block; margin-bottom: .9rem; }
+.empty h3   { font-size: 1.25rem; color: #555; margin-bottom: 1.2rem; }
+
+/* ── RESPONSIVE ─────────────────────── */
+@media (max-width: 640px) {
+  .header-inner { padding: 1rem; }
+  .brand-name   { font-size: 1.5rem; }
+  .controls-inner, .main { padding-left: 1rem; padding-right: 1rem; }
+  .grid { grid-template-columns: 1fr; }
+}

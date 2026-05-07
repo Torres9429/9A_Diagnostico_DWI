@@ -1,0 +1,15 @@
+.toast {
+  position:fixed; bottom:1.4rem; right:1.4rem;
+  padding:.7rem 1.2rem; border-radius:10px;
+  font-weight:600; font-size:.9rem;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+  cursor:pointer; z-index:2000;
+  animation: slideIn .28s ease;
+}
+@keyframes slideIn {
+  from { transform:translateX(110%); opacity:0 }
+  to   { transform:translateX(0);    opacity:1 }
+}
+.toast--success { background:#14532d; color:#fff; }
+.toast--info    { background:#1e3a8a; color:#fff; }
+.toast--error   { background:#991b1b; color:#fff; }

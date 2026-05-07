@@ -1,0 +1,32 @@
+.cd-overlay {
+  position:fixed; inset:0;
+  background:rgba(10,5,25,.55);
+  display:flex; align-items:center; justify-content:center;
+  z-index:1100; backdrop-filter:blur(3px);
+}
+.cd-box {
+  background:#fff; border-radius:18px;
+  padding:2rem 1.75rem; max-width:360px; width:90%;
+  text-align:center;
+  box-shadow:0 24px 60px rgba(0,0,0,.2);
+  animation: pop .2s ease;
+}
+@keyframes pop {
+  from { transform:scale(.92); opacity:0 }
+  to   { transform:scale(1);   opacity:1 }
+}
+.cd-icon { font-size:2.6rem; margin-bottom:.5rem; }
+.cd-box h3 { margin:0 0 .5rem; color:#1a0533; font-size:1.2rem; }
+.cd-box p  { color:#666; font-size:.9rem; line-height:1.55; margin-bottom:1.4rem; }
+.cd-actions { display:flex; gap:.6rem; justify-content:center; }
+.cd-cancel {
+  padding:.55rem 1.2rem; background:#f3f0fb; color:#555;
+  border:none; border-radius:9px; font-weight:600; cursor:pointer;
+}
+.cd-cancel:hover { background:#ebe4f7; }
+.cd-confirm {
+  padding:.55rem 1.2rem; background:#ef4444; color:#fff;
+  border:none; border-radius:9px; font-weight:700; cursor:pointer;
+  transition: background .18s;
+}
+.cd-confirm:hover { background:#dc2626; }
